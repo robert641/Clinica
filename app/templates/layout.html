@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinica</title>
+</head>
+<body>
+    <div class="contenedor">
+        <header>
+            <a href="{{url_for('main.home')}}"> Home </a>
+        </header>
+        {%with messages= get_flashed_messages(with_categories=True)%}
+        {%if messages%}
+        {%for category, messages in message%}
+        <div class="flash-message {{category}}">
+            {{message}}
+        </div>
+        {%endfor%}
+        {%endif%}
+        {%endwith%}
+
+        {%block content%}{%endblock%}
+    </div>
+</body>
+</html>
